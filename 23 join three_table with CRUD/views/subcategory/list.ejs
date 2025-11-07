@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<h2>Subcategories</h2>
+<a href="/subcategories/add">Add Subcategory</a>
+<table border="1" cellpadding="5">
+  <tr><th>Name</th><th>Category</th><th>Actions</th></tr>
+  <% subcategories.forEach(sub => { %>
+    <tr>
+      <td><%= sub.name %></td>
+      <td><%= sub.categoryId ? sub.categoryId.name : '' %></td>
+      <td>
+        <a href="/subcategories/edit/<%= sub._id %>">Edit</a> |
+        <a href="/subcategories/delete/<%= sub._id %>">Delete</a>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

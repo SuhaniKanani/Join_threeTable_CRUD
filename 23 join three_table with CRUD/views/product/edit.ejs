@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h2>Edit Product</h2>
+<form action="/products/edit/<%= product._id %>" method="POST">
+  <input type="text" name="name" value="<%= product.name %>" required>
+  <input type="number" name="price" value="<%= product.price %>" required>
+  <select name="categoryId" required>
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat._id %>" <%= cat._id.toString() === product.categoryId.toString() ? 'selected' : '' %>>
+        <%= cat.name %>
+      </option>
+    <% }) %>
+  </select>
+  <select name="subcategoryId" required>
+    <% subcategories.forEach(sub => { %>
+      <option value="<%= sub._id %>" <%= sub._id.toString() === product.subcategoryId.toString() ? 'selected' : '' %>>
+        <%= sub.name %>
+      </option>
+    <% }) %>
+  </select>
+  <button type="submit">Update</button>
+</form>
+<%- include('../partials/footer') %>
